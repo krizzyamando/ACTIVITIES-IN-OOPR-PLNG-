@@ -1,14 +1,11 @@
 package com.mycompany.week_14_f_activity_1;
 import java.util.Scanner;
 
-
 public class Week_14_F_Activity_1 {
-
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         int choice;
-
 
         do {
             System.out.println("\n-----------------------------------------------------------------------");
@@ -17,35 +14,30 @@ public class Week_14_F_Activity_1 {
             System.out.println("1. Exam Score Statistics            6.Shopping Cart and Checkout");
             System.out.println("2. Store Stock Reorder Report       7. Warehouse Stock Transfers");
             System.out.println("3. Branch Sales Matrix              8. Student Performance Analyzer ");
-            System.out.println("4.Classroom Seat Booking            9. Consecutive Theater Reservations");
-            System.out.println("5. Temperature Monitoring           10.Weekly Inventory and Lost Sales");
-            System.out.println("0.  Exit");
+            System.out.println("4. Classroom Seat Booking           9. Consecutive Theater Reservations");
+            System.out.println("5. Temperature Monitoring           10. Weekly Inventory and Lost Sales");
+            System.out.println("0. Exit");
             System.out.println("---------------------------------------------------------------------------");
-
 
             choice = getValidInt(scanner, "Select a program (0-10): ", 0, 10);
 
-
             switch (choice) {
-                case 1: runLab01(scanner); break;
-                case 2: runLab02(scanner); break;
-                case 3: runLab03(scanner); break;
-                case 4: runLab04(scanner); break;
-                case 5: runLab05(scanner); break;
-                case 6: runLab06(scanner); break;
-                case 7: runLab07(scanner); break;
-                case 8: runLab08(scanner); break;
-                case 9: runLab09(scanner); break;
-                case 10: runLab10(scanner); break;
+                case 1: program01(scanner); break;
+                case 2: program02(scanner); break;
+                case 3: program03(scanner); break;
+                case 4: program04(scanner); break;
+                case 5: program05(scanner); break;
+                case 6: program06(scanner); break;
+                case 7: program07(scanner); break;
+                case 8: program08(scanner); break;
+                case 9: program09(scanner); break;
+                case 10: program10(scanner); break;
                 case 0: System.out.println("Exiting program. Goodbye!"); break;
             }
         } while (choice != 0);
 
-
         scanner.close();
     }
-
-
 
 
     public static int getValidInt(Scanner scanner, String prompt, int min, int max) {
@@ -66,27 +58,23 @@ public class Week_14_F_Activity_1 {
         }
     }
 
-
     // =========================================================================
     // PROGRAM 1: Exam Score Statistics
     // =========================================================================
-    public static void runLab01(Scanner scanner) {
+    public static void program01(Scanner scanner) {
         System.out.println("\n--- Program 1: Exam Score Statistics ---\n");
         int numStudents = getValidInt(scanner, "Enter number of students (1-50): ", 1, 50);
         int[] scores = new int[numStudents];
 
-
         for (int i = 0; i < numStudents; i++) {
             scores[i] = getValidInt(scanner, "Enter score for Student " + (i + 1) + " (0-100): ", 0, 100);
         }
-
 
         int sum = 0;
         int highest = scores[0];
         int lowest = scores[0];
         int passCount = 0;
         int failCount = 0;
-
 
         for (int i = 0; i < numStudents; i++) {
             sum += scores[i];
@@ -96,14 +84,12 @@ public class Week_14_F_Activity_1 {
             else failCount++;
         }
 
-
         double average = (double) sum / numStudents;
         System.out.printf("Average Score: %.2f%n", average);
         System.out.println("Highest Score: " + highest);
         System.out.println("Lowest Score:  " + lowest);
         System.out.println("Passing: " + passCount);
         System.out.println("Failing: " + failCount);
-
 
         System.out.print("Student(s) with highest score (" + highest + "): ");
         boolean first = true;
@@ -117,33 +103,28 @@ public class Week_14_F_Activity_1 {
         System.out.println();
     }
 
-
     // -------------------------------------------------------------------------
     // PROGRAM 2: Store Stock Reorder Report
     // -------------------------------------------------------------------------
-    public static void runLab02(Scanner scanner) {
+    public static void program02(Scanner scanner) {
         System.out.println("\n--- Program 2: Store Stock Reorder Report ---\n");
         String[] names = {"Notebook", "Pen", "Folder", "USB"};
         int[] reorder = {5, 10, 5, 2};
         int[] target = {20, 30, 20, 10};
         int[] stock = new int[4];
 
-
         for (int i = 0; i < names.length; i++) {
             stock[i] = getValidInt(scanner, "Enter current stock for " + names[i] + " (0-10000): ", 0, 10000);
         }
 
-
         int totalStock = 0;
         int totalSuggestedOrder = 0;
-
 
         System.out.println("\nProduct\t\tStock\tReorder\tTarget\tStatus\t\tSuggested Order");
         for (int i = 0; i < names.length; i++) {
             totalStock += stock[i];
             int suggested = 0;
             String status = "OK";
-
 
             if (stock[i] <= reorder[i]) {
                 status = "REORDER";
@@ -152,24 +133,20 @@ public class Week_14_F_Activity_1 {
                 totalSuggestedOrder += suggested;
             }
 
-
             System.out.printf("%-10s\t%d\t%d\t%d\t%-10s\t%d%n",
                     names[i], stock[i], reorder[i], target[i], status, suggested);
         }
-
 
         System.out.println("Total Units in Stock:  " + totalStock);
         System.out.println("Total Suggested Order: " + totalSuggestedOrder);
     }
 
-
     // -------------------------------------------------------------------------
     // PROGRAM 3: Branch Sales Matrix
     // -------------------------------------------------------------------------
-    public static void runLab03(Scanner scanner) {
+    public static void program03(Scanner scanner) {
         System.out.println("\n--- Program 3: Branch Sales Matrix ---\n");
         int[][] sales = new int[3][5];
-
 
         for (int b = 0; b < 3; b++) {
             for (int d = 0; d < 5; d++) {
@@ -178,11 +155,9 @@ public class Week_14_F_Activity_1 {
             }
         }
 
-
         int[] branchTotals = new int[3];
         int[] dayTotals = new int[5];
         int grandTotal = 0;
-
 
         for (int b = 0; b < 3; b++) {
             for (int d = 0; d < 5; d++) {
@@ -191,7 +166,6 @@ public class Week_14_F_Activity_1 {
                 grandTotal += sales[b][d];
             }
         }
-
 
         System.out.println("\nBranch Totals:");
         int highestBranchTotal = branchTotals[0];
@@ -202,12 +176,10 @@ public class Week_14_F_Activity_1 {
             }
         }
 
-
         System.out.println("\nDay Totals:");
         for (int d = 0; d < 5; d++) {
             System.out.println("Day " + (d + 1) + ": PHP " + dayTotals[d]);
         }
-
 
         System.out.println("\nGrand Total: PHP " + grandTotal);
         System.out.print("Highest Branch Total (PHP " + highestBranchTotal + ") achieved by: ");
@@ -221,15 +193,13 @@ public class Week_14_F_Activity_1 {
         System.out.println();
     }
 
-
     // -------------------------------------------------------------------------
     // PROGRAM 4: Classroom Seat Booking
     // -------------------------------------------------------------------------
-    public static void runLab04(Scanner scanner) {
+    public static void program04(Scanner scanner) {
         System.out.println("\n--- Program 4: Classroom Seat Booking ---");
         int[][] seats = new int[4][5];
         int op;
-
 
         do {
             displaySeats(seats);
@@ -239,7 +209,6 @@ public class Week_14_F_Activity_1 {
             if (op == 1 || op == 2) {
                 int r = getValidInt(scanner, "Enter row (1-4): ", 1, 4) - 1;
                 int c = getValidInt(scanner, "Enter column (1-5): ", 1, 5) - 1;
-
 
                 if (op == 1) {
                     if (seats[r][c] == 1) {
@@ -260,7 +229,6 @@ public class Week_14_F_Activity_1 {
         } while (op != 4);
     }
 
-
         private static void displaySeats(int[][] seats) {
         System.out.println("\nSeat Matrix (0=Available, 1=Booked):");
         for (int r = 0; r < seats.length; r++) {
@@ -272,9 +240,7 @@ public class Week_14_F_Activity_1 {
         }
     }
 
-
     
-
 
     private static int countAvailableSeats(int[][] seats) {
         int count = 0;
@@ -288,14 +254,12 @@ public class Week_14_F_Activity_1 {
         return count;
     }
 
-
     // -------------------------------------------------------------------------
     // PROGRAM 5: Temperature Monitoring
     // -------------------------------------------------------------------------
-    public static void runLab05(Scanner scanner) {
+    public static void program05(Scanner scanner) {
         System.out.println("\n--- Program 5: Temperature Monitoring ---\n");
         int[][] temperatures = new int[3][4];
-
 
         for (int s = 0; s < 3; s++) {
             for (int p = 0; p < 4; p++) {
@@ -303,7 +267,6 @@ public class Week_14_F_Activity_1 {
                         "Enter temp for Sensor " + (s + 1) + ", Period " + (p + 1) + " (-20 to 60): ", -20, 60);
             }
         }
-
 
         int maxTemp = temperatures[0][0];
         System.out.println("\nSensor Averages:");
@@ -316,7 +279,6 @@ public class Week_14_F_Activity_1 {
             }
             System.out.printf("Sensor %d Average: %.2f C%n", (s + 1), (double) sum / 4);
         }
-
 
         System.out.println("\nHigh Temperature Alerts (> 35 C):");
         boolean anyAlert = false;
@@ -331,7 +293,6 @@ public class Week_14_F_Activity_1 {
         if (!anyAlert) {
             System.out.println("None.");
         }
-
 
         System.out.print("\nMaximum Temperature (" + maxTemp + " C) recorded at: ");
         boolean first = true;
@@ -349,17 +310,15 @@ public class Week_14_F_Activity_1 {
         System.out.println();
     }
 
-
     // -------------------------------------------------------------------------
     // PROGRAM 6: Shopping Cart and Checkout
     // -------------------------------------------------------------------------
-    public static void runLab06(Scanner scanner) {
+    public static void program06(Scanner scanner) {
         System.out.println("\n--- Program 6: Shopping Cart and Checkout ---\n");
         String[] names = {"USB", "Notebook", "Pen", "Folder"};
         int[] prices = {350, 200, 20, 15};
         int[] stock = {10, 10, 20, 20};
         int[] cart = new int[4];
-
 
         while (true) {
             System.out.println("\nAvailable Products:");
@@ -367,10 +326,8 @@ public class Week_14_F_Activity_1 {
                 System.out.println((i + 1) + ". " + names[i] + " - PHP " + prices[i] + " (Stock: " + (stock[i] - cart[i]) + ")");
             }
 
-
             System.out.println("Menu: 1. Add Item | 2. Remove Item | 3. View Cart | 4. Pay | 5. Cancel");
             int choice = getValidInt(scanner, "Select option (1-5): ", 1, 5);
-
 
             if (choice == 1) {
                 int prod = getValidInt(scanner, "Select product (1-4): ", 1, 4) - 1;
@@ -400,7 +357,6 @@ public class Week_14_F_Activity_1 {
                     continue;
                 }
 
-
                 long subtotalCentavos = subtotal * 100L;
                 long discountCentavos = 0;
                 if (subtotal >= 1000) {
@@ -408,14 +364,11 @@ public class Week_14_F_Activity_1 {
                 }
                 long finalCentavos = subtotalCentavos - discountCentavos;
 
-
                 System.out.printf("Subtotal: PHP %.2f%n", subtotalCentavos / 100.0);
                 System.out.printf("Discount: PHP %.2f%n", discountCentavos / 100.0);                System.out.printf("Total Due: PHP %.2f%n", finalCentavos / 100.0);
 
-
                 int cashPesos = getValidInt(scanner, "Enter cash payment in whole pesos: ", 0, 10000000);
                 long cashCentavos = cashPesos * 100L;
-
 
                 if (cashCentavos < finalCentavos) {
                     System.out.println("Insufficient payment. Checkout aborted; cart and stock unchanged.");
@@ -423,7 +376,6 @@ public class Week_14_F_Activity_1 {
                     for (int i = 0; i < 4; i++) {
                         stock[i] -= cart[i];
                     }
-
 
                     System.out.println("\n----- RECEIPT -----");
                     printCartSummary(names, prices, cart);
@@ -442,7 +394,6 @@ public class Week_14_F_Activity_1 {
         }
     }
 
-
     private static int calculateSubtotal(int[] prices, int[] cart) {
         int sum = 0;
         for (int i = 0; i < prices.length; i++) {
@@ -450,7 +401,6 @@ public class Week_14_F_Activity_1 {
         }
         return sum;
     }
-
 
     private static void printCartSummary(String[] names, int[] prices, int[] cart) {
         System.out.println("--- Current Cart ---");
@@ -466,11 +416,10 @@ public class Week_14_F_Activity_1 {
         }
     }
 
-
     // ----------------------------------------
     // PROGRAM 7: Warehouse Stock Transfers
     // ----------------------------------------
-    public static void runLab07(Scanner scanner) {
+    public static void program07(Scanner scanner) {
         System.out.println("\n--- Program 7: Warehouse Stock Transfers ---");
         int[][] stock = {
             {20, 30, 40, 50},
@@ -480,14 +429,11 @@ public class Week_14_F_Activity_1 {
         int[][] history = new int[50][4];
         int historyCount = 0;
 
-
         displayWarehouseStock(stock);
-
 
         while (true) {
             System.out.println("\n1. Transfer Stock | 2. Display Stock | 3. Show History | 4. Exit");
             int op = getValidInt(scanner, "Select operation (1-4): ", 1, 4);
-
 
             if (op == 1) {
                 if (historyCount >= 50) {
@@ -495,12 +441,10 @@ public class Week_14_F_Activity_1 {
                     continue;
                 }
 
-
                 int src = getValidInt(scanner, "Source warehouse (1-3): ", 1, 3) - 1;
                 int dest = getValidInt(scanner, "Destination warehouse (1-3): ", 1, 3) - 1;
                 int prod = getValidInt(scanner, "Product (1-4): ", 1, 4) - 1;
                 int qty = getValidInt(scanner, "Quantity to transfer (1-1000): ", 1, 1000);
-
 
                 if (src == dest) {
                     System.out.println("Error: Source and destination warehouses must be different.");
@@ -512,12 +456,10 @@ public class Week_14_F_Activity_1 {
                     stock[src][prod] -= qty;
                     stock[dest][prod] += qty;
 
-
                     history[historyCount][0] = src + 1;
                     history[historyCount][1] = dest + 1;
                     history[historyCount][2] = prod + 1;                    history[historyCount][3] = qty;
                     historyCount++;
-
 
                     System.out.println("Transfer successful!");
                     displayWarehouseStock(stock);
@@ -540,11 +482,9 @@ public class Week_14_F_Activity_1 {
         }
     }
 
-
     private static void displayWarehouseStock(int[][] stock) {
         System.out.println("\nWarehouse Stock Matrix:");
         int[] prodTotals = new int[4];
-
 
         for (int w = 0; w < 3; w++) {
             System.out.print("Warehouse " + (w + 1) + ": ");
@@ -555,7 +495,6 @@ public class Week_14_F_Activity_1 {
             System.out.println();
         }
 
-
         System.out.print("Prod Totals: ");
         for (int p = 0; p < 4; p++) {
             System.out.printf("%4d ", prodTotals[p]);
@@ -563,11 +502,10 @@ public class Week_14_F_Activity_1 {
         System.out.println();
     }
 
-
     // ------------------------------------------
     // PROGRAM 8: Student Performance Analyzer
     // ------------------------------------------
-    public static void runLab08(Scanner scanner) {
+    public static void program08(Scanner scanner) {
         System.out.println("\n--- Program 8: Student Performance Analyzer ---\n");
         int n = getValidInt(scanner, "Enter number of students (2-10): ", 2, 10);
         int[][] marks = new int[n][4];
@@ -575,12 +513,10 @@ public class Week_14_F_Activity_1 {
         boolean[] qualified = new boolean[n];
         int[] order = new int[n];
 
-
         for (int i = 0; i < n; i++) {
             order[i] = i;
             int sum = 0;
             boolean allAtLeast60 = true;
-
 
             for (int s = 0; s < 4; s++) {
                 marks[i][s] = getValidInt(scanner,
@@ -591,16 +527,13 @@ public class Week_14_F_Activity_1 {
                 }
             }
 
-
             average[i] = sum / 4.0;
             qualified[i] = (average[i] >= 75.0 && allAtLeast60);
         }
 
-
         // Subject averages
         double[] subjAvg = new double[4];
         double lowestSubjAvg = 101.0;
-
 
         System.out.println("\nSubject Averages:");
         for (int s = 0; s < 4; s++) {
@@ -613,7 +546,6 @@ public class Week_14_F_Activity_1 {
                 lowestSubjAvg = subjAvg[s];
             }
         }
-
 
         System.out.print("Subject(s) with lowest average (" + String.format("%.2f", lowestSubjAvg) + "): ");
         boolean first = true;
@@ -628,7 +560,6 @@ public class Week_14_F_Activity_1 {
         }
         System.out.println();
 
-
         // Manual Bubble Sort on index array order descending by average
         for (int i = 0; i < n - 1; i++) {
             for (int j = 0; j < n - 1 - i; j++) {
@@ -639,7 +570,6 @@ public class Week_14_F_Activity_1 {
                 }
             }
         }
-
 
         System.out.println("\nStudent Rankings:");
         int rank = 1;
@@ -653,25 +583,21 @@ public class Week_14_F_Activity_1 {
         }
     }
 
-
     // -------------------------------------------
     // PROGRAM 9: Consecutive Theater Reservations
     // -------------------------------------------
-    public static void runLab09(Scanner scanner) {
+    public static void program09(Scanner scanner) {
         System.out.println("\n--- Program 9: Consecutive Theater Reservations ---");
         int[][] seats = new int[5][8];
         int nextBookingId = 1;
-
 
         while (true) {
             System.out.println("\n1. Book Group | 2. Cancel Booking ID | 3. Display Seats | 4. Exit");
             int op = getValidInt(scanner, "Select operation (1-4): ", 1, 4);
 
-
             if (op == 1) {
                 int groupSize = getValidInt(scanner, "Enter group size (1-8): ", 1, 8);
                 boolean booked = false;
-
 
                 for (int r = 0; r < 5 && !booked; r++) {
                     int consecutive = 0;
@@ -695,13 +621,11 @@ public class Week_14_F_Activity_1 {
                     }
                 }
 
-
                 if (!booked) {
                     System.out.println("No contiguous block of " + groupSize + " seats available.");
                 }
             } else if (op == 2) {                int id = getValidInt(scanner, "Enter Booking ID to cancel: ", 1, 100000);
                 int freed = 0;
-
 
                 for (int r = 0; r < 5; r++) {
                     for (int c = 0; c < 8; c++) {
@@ -712,7 +636,6 @@ public class Week_14_F_Activity_1 {
                     }
                 }
 
-
                 if (freed == 0) {
                     System.out.println("Error: Booking ID not found or already cancelled.");
                 } else {
@@ -721,7 +644,6 @@ public class Week_14_F_Activity_1 {
             } else if (op == 3) {
                 System.out.println("\nTheater Seating (Available, Booking ID):");
                 int avail = 0;
-
 
                 for (int r = 0; r < 5; r++) {
                     System.out.print("Row " + (r + 1) + ": ");
@@ -742,7 +664,7 @@ public class Week_14_F_Activity_1 {
     // ---------------------------------------------
     // PROGRAM 10: Weekly Inventory and Lost Sales
     // ---------------------------------------------
-    public static void runLab10(Scanner scanner) {
+    public static void program10(Scanner scanner) {
         System.out.println("\n--- Program 10: Weekly Inventory and Lost Sales ---");
         int[] openingStock = {10, 15, 20};
         int[] stock = {10, 15, 20};
@@ -753,13 +675,11 @@ public class Week_14_F_Activity_1 {
         int[][] sold = new int[3][7];
         int[][] closing = new int[3][7];
 
-
         for (int d = 0; d < 7; d++) {
             System.out.println("\n--- Day " + (d + 1) + " ---");
             for (int p = 0; p < 3; p++) {
                 received[p][d] = getValidInt(scanner, "Product " + (p + 1) + " delivery received (0-1000): ", 0, 1000);
                 demand[p][d] = getValidInt(scanner, "Product " + (p + 1) + " customer demand (0-1000): ", 0, 1000);
-
 
                 int available = stock[p] + received[p][d];
                 int actualSold = Math.min(demand[p][d], available);
@@ -768,7 +688,6 @@ public class Week_14_F_Activity_1 {
                 closing[p][d] = stock[p];
             }
         }
-
 
         System.out.println("\n----- WEEKLY PRODUCT REPORT -----");
         for (int p = 0; p < 3; p++) {
@@ -779,21 +698,17 @@ public class Week_14_F_Activity_1 {
                 totalLost += (demand[p][d] - sold[p][d]);
             }
 
-
             int revenue = totalSold * price[p];
             boolean verified = (openingStock[p] + totalRec - totalSold == stock[p]);
             String alert = (stock[p] <= reorder[p]) ? "LOW STOCK ALERT" : "OK";
-
 
             System.out.printf("Product %d: Sold=%d | Lost=%d | Revenue=PHP %d | Final Stock=%d (%s) | Verified=%b%n",
                     (p + 1), totalSold, totalLost, revenue, stock[p], alert, verified);
         }
 
-
         System.out.println("\n----- DAILY REVENUE REPORT -----");
         int[] dayRev = new int[7];
         int maxDayRev = 0;
-
 
         for (int d = 0; d < 7; d++) {
             for (int p = 0; p < 3; p++) {
@@ -804,7 +719,6 @@ public class Week_14_F_Activity_1 {
                 maxDayRev = dayRev[d];
             }
         }
-
 
         System.out.print("Highest Revenue Day(s) (PHP " + maxDayRev + "): ");
         boolean first = true;
@@ -820,4 +734,3 @@ public class Week_14_F_Activity_1 {
         System.out.println();
     }
 }
-
